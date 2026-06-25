@@ -1,0 +1,320 @@
+:root {
+  --cb-bg: #f1efea;            
+  --cb-card-bg: #ffffff;
+  --cb-card-border: #e7e4dd;
+  --cb-text: #1a1a1a;
+  --cb-text-muted: #767369;
+  --cb-text-date: #9a978d;
+  --cb-blue: #1c5fa8;         
+  --cb-blue-hover: #134580;
+  --cb-arrow-bg: #ffffff;
+  --cb-arrow-border: #ddd9d0;
+  --cb-radius: 14px;
+  --cb-shadow: 0 10px 24px rgba(20, 18, 14, 0.07);
+  --cb-font-serif: "Playfair Display", "Georgia", serif;
+  --cb-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--cb-font-sans);
+  background: #fafaf8;
+  color: var(--cb-text);
+}
+
+.colunistas {
+  background: var(--cb-bg);
+  padding: 56px 0;
+}
+
+.colunistas__container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.colunistas__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.colunistas__title {
+  font-family: var(--cb-font-serif);
+  font-weight: 800;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  margin: 0;
+  color: var(--cb-text);
+  letter-spacing: -0.01em;
+}
+
+.colunistas__subtitle {
+  margin: 6px 0 0;
+  color: var(--cb-text-muted);
+  font-size: 0.98rem;
+}
+
+.colunistas__nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.colunistas__arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--cb-arrow-border);
+  background: var(--cb-arrow-bg);
+  color: var(--cb-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+}
+
+.colunistas__arrow:hover:not(:disabled) {
+  background: #efece4;
+}
+
+.colunistas__arrow:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.colunistas__arrow:focus-visible {
+  outline: 2px solid var(--cb-blue);
+  outline-offset: 2px;
+}
+
+.colunistas__arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.colunistas__viewport {
+  overflow: hidden;
+}
+
+.colunistas__track {
+  display: flex;
+  gap: 22px;
+  margin: 0;
+  padding: 4px 4px 14px;
+  list-style: none;
+
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+}
+
+.colunistas__track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+
+.colunistas__track {
+  scrollbar-width: none;
+}
+.colunistas__track::-webkit-scrollbar {
+  display: none;
+}
+
+.colunistas__track:focus-visible {
+  outline: 2px solid var(--cb-blue);
+  outline-offset: 4px;
+}
+
+.colunistas__item {
+  flex: 0 0 350px;
+  scroll-snap-align: start;
+  list-style: none;
+}
+
+.colunista-card {
+  width: 100%;
+  height: 100%;
+  background: var(--cb-card-bg);
+  border: 1px solid var(--cb-card-border);
+  border-radius: var(--cb-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.colunista-card:hover {
+  box-shadow: var(--cb-shadow);
+  transform: translateY(-2px);
+}
+
+.colunista-card:focus-visible {
+  outline: 2px solid var(--cb-blue);
+  outline-offset: 3px;
+}
+
+
+.colunista-card__body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.colunista-card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.colunista-card__avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #e9e6df;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.colunista-card__author {
+  min-width: 0;
+}
+
+.colunista-card__name {
+  font-family: var(--cb-font-serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  margin: 0;
+  color: var(--cb-text);
+}
+
+.colunista-card__category {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cb-blue);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.colunista-card__headline {
+  font-family: var(--cb-font-serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  color: var(--cb-text);
+  margin: 0;
+  flex: 1;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.colunista-card__date {
+  font-size: 0.8rem;
+  color: var(--cb-text-date);
+  margin: 0;
+}
+
+/* Estado de carregamento (skeleton) exibido enquanto o JSON é buscado */
+.card-skeleton {
+  flex: 0 0 350px;
+  height: 430px;
+  border-radius: var(--cb-radius);
+  background: linear-gradient(100deg, #ece9e2 30%, #f5f3ee 50%, #ece9e2 70%);
+  background-size: 200% 100%;
+  animation: skeleton-shine 1.3s ease-in-out infinite;
+}
+
+@keyframes skeleton-shine {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.colunistas__empty {
+  font-size: 0.95rem;
+  color: var(--cb-text-muted);
+  padding: 24px 4px;
+}
+
+.colunistas__footer {
+  text-align: center;
+  margin-top: 18px;
+}
+
+.colunistas__ver-todos {
+  color: var(--cb-blue);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.colunistas__ver-todos:hover {
+  border-color: var(--cb-blue-hover);
+  color: var(--cb-blue-hover);
+}
+
+@media (max-width: 900px) {
+  .colunistas__container {
+    padding: 0 20px;
+  }
+  .colunistas__item,
+  .card-skeleton {
+    flex-basis: 300px;
+  }
+  .card-skeleton {
+    height: 400px;
+  }
+}
+
+@media (max-width: 560px) {
+  .colunistas {
+    padding: 40px 0;
+  }
+  .colunistas__header {
+    flex-direction: column;
+  }
+  .colunistas__nav {
+    align-self: flex-end;
+  }
+  .colunistas__item,
+  .card-skeleton {
+    flex-basis: 86vw;
+  }
+  .card-skeleton {
+    height: 380px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .colunistas__track {
+    scroll-behavior: auto;
+  }
+  .colunista-card {
+    transition: none;
+  }
+  .card-skeleton {
+    animation: none;
+  }
+}

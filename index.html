@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colunistas — Correio Braziliense</title>
+  <meta name="description" content="Carrossel de colunistas do Correio Braziliense: análises, bastidores e opiniões exclusivas." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <section class="colunistas" aria-label="Colunistas">
+    <div class="colunistas__container">
+
+      <header class="colunistas__header">
+        <div class="colunistas__heading">
+          <h2 class="colunistas__title">Colunistas</h2>
+          <p class="colunistas__subtitle">Análises, bastidores e opiniões exclusivas</p>
+        </div>
+
+        <div class="colunistas__nav">
+          <button type="button" class="colunistas__arrow" id="prevBtn" aria-label="Ver colunista anterior" disabled>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button type="button" class="colunistas__arrow" id="nextBtn" aria-label="Ver próximo colunista">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="colunistas__viewport">
+        <ul class="colunistas__track" id="carouselTrack" tabindex="0" role="list" aria-label="Lista de colunistas">
+          <li class="card-skeleton" aria-hidden="true"></li>
+          <li class="card-skeleton" aria-hidden="true"></li>
+          <li class="card-skeleton" aria-hidden="true"></li>
+          <li class="card-skeleton" aria-hidden="true"></li>
+        </ul>
+      </div>
+
+      <div class="colunistas__footer">
+        <a href="https://www.correiobraziliense.com.br/colunistas" class="colunistas__ver-todos">
+          Ver todos os colunistas <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
